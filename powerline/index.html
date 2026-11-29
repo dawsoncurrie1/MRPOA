@@ -80,6 +80,24 @@ a:hover { color: var(--river-mid); }
 .btn-dark:hover { background: var(--river-mid); color: var(--white); }
 .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.85rem; border-radius: 6px; }
 
+/* PETITION */
+.btn-petition { background: var(--alert); color: var(--white); box-shadow: 0 4px 18px rgba(179,38,30,0.35); }
+.btn-petition:hover { background: #8F1E18; color: var(--white); transform: translateY(-2px); }
+.petition-band { background: linear-gradient(135deg, #7A1712 0%, var(--alert) 100%); color: var(--white); }
+.petition-band .inner { max-width: 1200px; margin: 0 auto; padding: clamp(2rem,5vw,3rem) clamp(1.5rem,5vw,4rem); display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem 2.5rem; align-items: center; }
+@media (max-width: 800px) { .petition-band .inner { grid-template-columns: 1fr; text-align: center; } }
+.petition-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muskoka-warm); margin-bottom: 0.5rem; }
+.petition-band h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem,3.6vw,2.3rem); line-height: 1.2; margin-bottom: 0.6rem; }
+.petition-band p { color: rgba(255,255,255,0.9); }
+.petition-cta { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.btn-petition-lg { background: var(--white); color: var(--alert); font-size: 1.15rem; font-weight: 700; padding: 1.05rem 2.4rem; border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,0.25); }
+.btn-petition-lg:hover { background: var(--muskoka-warm); color: #7A1712; transform: translateY(-2px); }
+.petition-note { font-size: 0.82rem; color: rgba(255,255,255,0.8); text-align: center; }
+.action.featured { border: 2px solid var(--alert); box-shadow: 0 6px 24px rgba(179,38,30,0.12); }
+.action.featured::before { background: var(--alert); }
+.nav-links a.nav-petition { color: var(--white); background: var(--alert); font-weight: 700; }
+.nav-links a.nav-petition:hover { background: #8F1E18; }
+
 /* NEXT-DATE BAR */
 .next-bar { background: var(--muskoka-gold); color: var(--river-deep); text-align: center; padding: 0.9rem clamp(1rem,4vw,3rem); font-size: 1rem; font-weight: 500; }
 .next-bar strong { font-weight: 700; }
@@ -219,7 +237,8 @@ a[href^="tel:"] { white-space: nowrap; }
     <li><a href="#help">Take Action</a></li>
     <li><a href="#documents">Documents</a></li>
     <li><a href="#faq">FAQ</a></li>
-    <li><a href="/#membership" class="nav-cta">Join MRPOA</a></li>
+    <li><a href="/#membership">Join MRPOA</a></li>
+    <li><a href="https://www.change.org/p/stop-destruction-of-the-moon-chutes-by-hydroone-route-2c-d-no-donations-required" class="nav-cta" target="_blank" rel="noopener">Sign the Petition</a></li>
   </ul>
 </nav>
 
@@ -228,13 +247,28 @@ a[href^="tel:"] { white-space: nowrap; }
   <div class="hero-content">
     <div class="hero-badge">&#9889; Proposed 500 kV transmission line</div>
     <h1>Keep the Powerline Off the Upper Moon River</h1>
-    <p>Hydro One is choosing a route for a new high-voltage transmission line between Sudbury and Barrie. Two of the options in our area, <strong>Routes 2C and 2D</strong>, would cut a brand-new corridor across the Moon River about 5&nbsp;km west of Bala. <strong>MRPOA opposes both.</strong></p>
+    <p>Hydro One is choosing a route for a new high-voltage transmission line between Sudbury and Barrie. Two of the options in our area, <strong>Routes 2C and 2D</strong>, would cut a brand-new corridor across the Moon River at the Moon Chutes, about 6&nbsp;km west of Bala. <strong>MRPOA opposes both.</strong></p>
     <div class="hero-buttons">
+      <a href="https://www.change.org/p/stop-destruction-of-the-moon-chutes-by-hydroone-route-2c-d-no-donations-required" class="btn btn-petition" target="_blank" rel="noopener">&#9997; Sign the petition</a>
       <a href="#help" class="btn btn-primary">How you can help</a>
       <a href="#impact" class="btn btn-outline">See the route map &#8595;</a>
     </div>
   </div>
 </header>
+
+<section class="petition-band" id="petition">
+  <div class="inner">
+    <div>
+      <div class="petition-kicker">&#9997; Sign the petition</div>
+      <h2>Stop the destruction of the Moon Chutes by Hydro One Routes 2C/2D</h2>
+      <p>More than 1,000 people have already signed this Change.org petition asking Hydro One to reconsider Routes 2C and 2D and choose a less damaging alternative. It takes about a minute. Add your name, then share it with family, friends and neighbours.</p>
+    </div>
+    <div class="petition-cta">
+      <a class="btn btn-petition-lg" href="https://www.change.org/p/stop-destruction-of-the-moon-chutes-by-hydroone-route-2c-d-no-donations-required" target="_blank" rel="noopener">Sign the petition &rarr;</a>
+      <div class="petition-note">Opens on Change.org. Signing is free; any donation request after you sign is optional.</div>
+    </div>
+  </div>
+</section>
 
 <div class="next-bar" id="nextBar" hidden></div>
 
@@ -283,7 +317,7 @@ a[href^="tel:"] { white-space: nowrap; }
       </div>
       <div class="legend">
         <h3>Map legend</h3>
-        <div class="legend-row"><span class="swatch" style="background:#E0A800;box-shadow:0 0 0 1.5px #5c4600"></span><div><strong>Route 2C</strong>: MRPOA opposes. Crosses the upper Moon River west of Bala.</div></div>
+        <div class="legend-row"><span class="swatch" style="background:#E0A800;box-shadow:0 0 0 1.5px #5c4600"></span><div><strong>Route 2C</strong>: MRPOA opposes. Crosses the Moon River at the Moon Chutes, west of Bala.</div></div>
         <div class="legend-row"><span class="swatch" style="background:#6A3D9A"></span><div><strong>Route 2D</strong>: MRPOA opposes. Same river crossing as 2C, then heads south-east.</div></div>
         <div class="legend-row"><span class="swatch" style="background:#E8701A"></span><div><strong>Routes 2A &amp; 2B</strong>: share one alignment here, crossing the river west of Highway&nbsp;400.</div></div>
         <div class="legend-row"><span class="swatch dashed"></span><div><strong>Existing hydro corridor</strong>: Hydro One's current 500&nbsp;kV and 230&nbsp;kV lines.</div></div>
@@ -291,7 +325,7 @@ a[href^="tel:"] { white-space: nowrap; }
       </div>
     </div>
     <div class="keyfacts">
-      <div class="keyfact alert"><strong>Routes 2C and 2D</strong> share one alignment across the upper Moon River about 5&nbsp;km west of Bala, in the Township of Muskoka Lakes.</div>
+      <div class="keyfact alert"><strong>Routes 2C and 2D</strong> share one alignment across the Moon River at the Moon Chutes, about 6&nbsp;km west of Bala, in the Township of Muskoka Lakes.</div>
       <div class="keyfact alert">That crossing is a <strong>brand-new corridor</strong>, roughly 5–7&nbsp;km east of Hydro One's existing transmission lines.</div>
       <div class="keyfact">The right-of-way band Hydro One has drawn is roughly <strong>150 metres wide</strong>, cleared for new steel towers.</div>
       <div class="keyfact">Near the Moon River, <strong>none of the four options</strong> uses the existing hydro corridor where it crosses the river.</div>
@@ -324,6 +358,11 @@ a[href^="tel:"] { white-space: nowrap; }
   <p class="section-subtitle">Hydro One hasn't published a comment deadline, but it plans to pick a preferred route in 2027. Comments made <strong>now</strong>, while the alternatives are being evaluated, have the most influence.</p>
 
   <div class="actions">
+    <div class="action featured">
+      <h3>Sign the petition</h3>
+      <p>Add your name to the Change.org petition asking Hydro One to reconsider Routes 2C and 2D and protect the Moon Chutes. Then share it. Every signature shows Hydro One how many people care about this stretch of river.</p>
+      <div class="btn-row"><a class="btn btn-petition btn-sm" href="https://www.change.org/p/stop-destruction-of-the-moon-chutes-by-hydroone-route-2c-d-no-donations-required" target="_blank" rel="noopener">&#9997; Sign the petition</a></div>
+    </div>
     <div class="action">
       <h3>Go to an open house</h3>
       <p>Hydro One is holding open houses on the route alternatives now. <strong>There's no Muskoka Lakes session this round</strong>. The closest are in Seguin and Port Severn, and there's a virtual session on December&nbsp;8.</p>
@@ -427,6 +466,7 @@ a[href^="tel:"] { white-space: nowrap; }
   <div class="doc-section">
     <h3>Key Hydro One links</h3>
     <ul class="linklist">
+      <li><a href="https://www.change.org/p/stop-destruction-of-the-moon-chutes-by-hydroone-route-2c-d-no-donations-required" target="_blank" rel="noopener">Sign the petition<span>Change.org: Stop destruction of the Moon Chutes by Route 2C/D</span></a></li>
       <li><a href="https://www.hydroone.com/about/corporate-information/major-projects/sudbury-barrie-transmission-line" target="_blank" rel="noopener">Project page<span>Hydro One: Sudbury Barrie Transmission Line</span></a></li>
       <li><a href="https://gis.dillon.ca/maps/apps/experiencebuilder/experience/?id=b839ebd5a14e4d8580c39778d99d4d7f" target="_blank" rel="noopener">Interactive route map<span>Zoom in and add comments with photos</span></a></li>
       <li><a href="https://www.hydroone.com/abouthydroone/CorporateInformation/majorprojects/Sudbury-to-Barrie/Documents/Sudbury-Barrie-Transmission-Line-Alternative-Routes-Map.pdf" target="_blank" rel="noopener">Route alternatives map (PDF)<span>All segments, Sudbury to Barrie</span></a></li>
@@ -446,7 +486,7 @@ a[href^="tel:"] { white-space: nowrap; }
       <details><summary>Can the line be stopped?</summary><div class="answer">Unlikely. The Ontario government has declared it a priority project, which means the Ontario Energy Board must accept that it is needed. What is still open is <strong>where</strong> it goes, and Hydro One is required to consider public input when it chooses the route.</div></details>
       <details><summary>Why is Hydro One building it?</summary><div class="answer">Hydro One says the line will strengthen the electricity system between northern and southern Ontario, relieve an existing bottleneck, and support growth in mining, industry and communities. Ontario's grid operator (IESO) concluded that new lines between Barrie and Sudbury were the most economical way to meet growing demand.</div></details>
       <details><summary>Won't it just follow the existing hydro corridor?</summary><div class="answer">Not necessarily. Hydro One says it looks to follow existing corridors where possible, but that this may not be feasible everywhere. The existing towers can't carry the new line, so new structures are needed either way. Near the Moon River, none of the four route alternatives uses the existing corridor where it crosses the river.</div></details>
-      <details><summary>Which routes affect MRPOA members?</summary><div class="answer">Routes 2C and 2D share one alignment across the upper Moon River about 5&nbsp;km west of Bala, in the Township of Muskoka Lakes. That's the stretch our members live on, and why MRPOA opposes both routes. Routes 2A and 2B cross the river further downstream, west of Highway&nbsp;400.</div></details>
+      <details><summary>Which routes affect MRPOA members?</summary><div class="answer">Routes 2C and 2D share one alignment across the Moon River at the Moon Chutes, about 6&nbsp;km west of Bala, in the Township of Muskoka Lakes. That's the stretch our members live on, and why MRPOA opposes both routes. Routes 2A and 2B cross the river further downstream, west of Highway&nbsp;400.</div></details>
       <details><summary>Is there a deadline to comment?</summary><div class="answer">Hydro One hasn't published one for this round. It expects to announce a preferred route in 2027, followed by a formal comment period on a draft Environmental Study Report. Commenting <strong>now</strong>, before the preferred route is chosen, has the most influence.</div></details>
       <details><summary>Is this one line or two?</summary><div class="answer">The first 500&nbsp;kV line is planned for 2032. The province also directed Hydro One to do development work on a second 500&nbsp;kV line, with its timing to be set by the IESO.</div></details>
       <details><summary>How accurate is the map on this page?</summary><div class="answer">The routes are traced from Hydro One's public route data and simplified so the page loads quickly. Use it to see roughly where the options run. For exact locations, use Hydro One's interactive map or ask the project team.</div></details>
@@ -459,7 +499,8 @@ a[href^="tel:"] { white-space: nowrap; }
   <div class="section-label">Updates</div>
   <h2 class="section-title">Latest news</h2>
   <ul class="updates">
-    <li><strong>November 29, 2026:</strong> MRPOA launches this page and announces its opposition to Routes 2C and 2D.</li>
+    <li><strong>November 29, 2026:</strong> MRPOA launches this page, announces its opposition to Routes 2C and 2D, and encourages members to sign the petition.</li>
+    <li><strong>November 24, 2026:</strong> A Change.org petition to protect the Moon Chutes from Routes 2C/2D is launched. <a href="https://www.change.org/p/stop-destruction-of-the-moon-chutes-by-hydroone-route-2c-d-no-donations-required" target="_blank" rel="noopener">Sign it here</a>.</li>
     <li><strong>November 9, 2026:</strong> Hydro One releases route alternatives and announces open houses.</li>
   </ul>
   <p style="margin-top:1.5rem;color:var(--text-muted)">Questions or information to share? Email <a href="mailto:pres@mrpoa.org">pres@mrpoa.org</a>.</p>
@@ -564,7 +605,7 @@ const fmtTime = d => d.toLocaleTimeString('en-CA', { timeZone: TZ, hour: 'numeri
 
   const COLORS = { '2A/2B': '#E8701A', '2C': '#E0A800', '2D': '#6A3D9A' };
   const POPUPS = {
-    '2C': '<strong>Route 2C</strong> (Hydro One alternative)<br>Crosses the upper Moon River about 5&nbsp;km west of Bala, in the Township of Muskoka Lakes. <strong>MRPOA opposes this route.</strong>',
+    '2C': '<strong>Route 2C</strong> (Hydro One alternative)<br>Crosses the Moon River at the Moon Chutes, about 6&nbsp;km west of Bala, in the Township of Muskoka Lakes. <strong>MRPOA opposes this route.</strong>',
     '2D': '<strong>Route 2D</strong> (Hydro One alternative)<br>Shares Route 2C’s crossing of the upper Moon River, then heads south-east. <strong>MRPOA opposes this route.</strong>',
     '2A/2B': '<strong>Routes 2A &amp; 2B</strong> (Hydro One alternatives)<br>Share one alignment here, crossing the Moon River west of Highway&nbsp;400 through conservation reserve lands.'
   };
