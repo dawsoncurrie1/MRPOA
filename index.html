@@ -145,6 +145,30 @@ body {
     url('https://lh3.googleusercontent.com/pw/AP1GczOujnx5gubugHGOuvwpaRkhmw4aD7YASkvSt8YKD4GQ4LodPD4gOg4R9hPc2ITxbAMcO4mz8LdMdj040RzhNpGF5HrJA9KL6rs5HpYi5UIW5va4RPJc=w2400') center/cover no-repeat;
 }
 
+/* ===== POWERLINE ALERT ===== */
+.powerline-banner {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  background: var(--muskoka-gold); color: var(--river-deep);
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  text-align: center;
+  font-size: 1rem; line-height: 1.45;
+}
+.powerline-banner-actions { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.6rem 1.1rem; }
+.powerline-banner-btn {
+  background: #B3261E; color: var(--white); text-decoration: none;
+  font-weight: 700; padding: 0.55rem 1.15rem; border-radius: 8px; white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(179,38,30,0.35); transition: background 0.2s, transform 0.2s;
+}
+.powerline-banner-btn:hover { background: #8F1E18; transform: translateY(-1px); }
+.powerline-banner-tag {
+  background: #B3261E; color: var(--white);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.25rem 0.7rem; border-radius: 100px; white-space: nowrap;
+}
+.powerline-banner-cta { color: var(--river-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.nav-links a.nav-alert { color: var(--muskoka-gold); }
+
 /* ===== PHOTO STRIP ===== */
 .photo-strip {
   display: grid;
@@ -811,6 +835,7 @@ body {
     <li><a href="#stewardship">Stewardship</a></li>
     <li><a href="#water">Water Testing</a></li>
     <li><a href="#gallery">Gallery</a></li>
+    <li><a href="/powerline/" class="nav-alert">Powerline</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#membership" class="nav-cta">Join MRPOA</a></li>
   </ul>
@@ -830,6 +855,16 @@ body {
   </div>
   <div class="scroll-down"><span></span></div>
 </header>
+
+<!-- ===== POWERLINE ALERT ===== -->
+<div class="powerline-banner">
+  <span class="powerline-banner-tag">&#9889; Action needed</span>
+  <span class="powerline-banner-text">Hydro One's proposed 500&nbsp;kV transmission line: Routes 2C and 2D would cross the Moon River at the Moon Chutes, west of Bala. <strong>MRPOA opposes both.</strong></span>
+  <span class="powerline-banner-actions">
+    <a class="powerline-banner-btn" href="https://www.change.org/p/stop-destruction-of-the-moon-chutes-by-hydroone-route-2c-d-no-donations-required" target="_blank" rel="noopener">&#9997; Sign the petition</a>
+    <a class="powerline-banner-cta" href="/powerline/">Learn more &amp; take action &rarr;</a>
+  </span>
+</div>
 
 <!-- ===== PHOTO STRIP — Real MRPOA Event Photos ===== -->
 <div class="photo-strip" style="overflow:hidden;">
