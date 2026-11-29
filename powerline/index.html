@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Powerline: Protect the Upper Moon River | MRPOA</title>
+<meta name="description" content="Hydro One is choosing a route for a new 500 kV transmission line between Sudbury and Barrie. Routes 2C and 2D would cross the upper Moon River west of Bala. Learn the facts and how to make your voice heard.">
+<meta property="og:title" content="Powerline: Protect the Upper Moon River">
+<meta property="og:description" content="Two of Hydro One's route options would cut a new 500 kV transmission corridor across the Moon River west of Bala. Here's what's proposed and how to speak up.">
+<meta property="og:url" content="https://mrpoa.org/powerline/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lh3.googleusercontent.com/pw/AP1GczOujnx5gubugHGOuvwpaRkhmw4aD7YASkvSt8YKD4GQ4LodPD4gOg4R9hPc2ITxbAMcO4mz8LdMdj040RzhNpGF5HrJA9KL6rs5HpYi5UIW5va4RPJc=w1200">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root {
+  --river-deep: #0B2027;
+  --river-blue: #1B4965;
+  --river-mid: #3E7C98;
+  --river-light: #5FA8D3;
+  --pine-dark: #2D5016;
+  --pine: #4A7C2E;
+  --muskoka-gold: #D4A843;
+  --muskoka-warm: #E8C874;
+  --alert: #B3261E;
+  --sand: #F5F0E8;
+  --cream: #FAF8F4;
+  --white: #FFFFFF;
+  --text: #1A1A1A;
+  --text-muted: #5A5A5A;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Source Sans 3', -apple-system, sans-serif;
+  --nav-height: 72px;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 12px); }
+body { font-family: var(--font-body); color: var(--text); background: var(--cream); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--river-blue); text-underline-offset: 3px; }
+a:hover { color: var(--river-mid); }
+
+/* NAV */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(11,32,39,0.95); backdrop-filter: blur(12px); height: var(--nav-height); display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(1rem,4vw,3rem); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--white); }
+.nav-logo:hover { color: var(--white); }
+.nav-logo-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--river-light), var(--river-mid)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.1rem; color: var(--white); }
+.nav-logo-text { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.02em; }
+.nav-logo-text span { color: var(--muskoka-gold); }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.85rem; font-weight: 500; padding: 0.5rem 0.85rem; border-radius: 6px; transition: all 0.2s; letter-spacing: 0.03em; text-transform: uppercase; }
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+.nav-cta { background: var(--muskoka-gold) !important; color: var(--river-deep) !important; font-weight: 700 !important; padding: 0.5rem 1.2rem !important; }
+.nav-cta:hover { background: var(--muskoka-warm) !important; }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; width: 36px; height: 36px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; }
+@media (max-width: 960px) {
+  .nav-toggle { display: flex; }
+  .nav-links { position: fixed; top: var(--nav-height); left: 0; right: 0; background: rgba(11,32,39,0.98); flex-direction: column; padding: 1rem; transform: translateY(-130%); transition: transform 0.35s ease; gap: 0; }
+  .nav-links.open { transform: translateY(0); }
+  .nav-links a { display: block; width: 100%; padding: 0.85rem 1rem; font-size: 0.95rem; border-radius: 8px; }
+  .nav-links li { width: 100%; }
+  .nav-cta { text-align: center; margin-top: 0.5rem; }
+}
+
+/* HERO */
+.hero { position: relative; min-height: 78vh; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--river-deep); overflow: hidden; padding-top: var(--nav-height); }
+.hero-bg { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,32,39,0.55) 0%, rgba(11,32,39,0.35) 40%, rgba(11,32,39,0.85) 100%), url('https://lh3.googleusercontent.com/pw/AP1GczOujnx5gubugHGOuvwpaRkhmw4aD7YASkvSt8YKD4GQ4LodPD4gOg4R9hPc2ITxbAMcO4mz8LdMdj040RzhNpGF5HrJA9KL6rs5HpYi5UIW5va4RPJc=w2400') center/cover no-repeat; }
+.hero-content { position: relative; z-index: 2; padding: 3rem clamp(1.5rem,5vw,4rem); max-width: 860px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(179,38,30,0.9); border-radius: 100px; padding: 0.4rem 1.2rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); margin-bottom: 1.5rem; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(2.2rem,6vw,4rem); color: var(--white); line-height: 1.12; margin-bottom: 1.25rem; }
+.hero p { font-size: clamp(1.05rem,2.4vw,1.25rem); color: rgba(255,255,255,0.88); font-weight: 300; line-height: 1.7; max-width: 680px; margin: 0 auto 2.2rem; }
+.hero p strong { color: var(--white); font-weight: 600; }
+.hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.8rem; border-radius: 8px; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.25s; letter-spacing: 0.02em; }
+.btn-primary { background: var(--muskoka-gold); color: var(--river-deep); }
+.btn-primary:hover { background: var(--muskoka-warm); color: var(--river-deep); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.4); }
+.btn-outline:hover { border-color: var(--white); color: var(--white); background: rgba(255,255,255,0.06); }
+.btn-dark { background: var(--river-blue); color: var(--white); }
+.btn-dark:hover { background: var(--river-mid); color: var(--white); }
+.btn-sm { padding: 0.45rem 0.9rem; font-size: 0.85rem; border-radius: 6px; }
+
+/* NEXT-DATE BAR */
+.next-bar { background: var(--muskoka-gold); color: var(--river-deep); text-align: center; padding: 0.9rem clamp(1rem,4vw,3rem); font-size: 1rem; font-weight: 500; }
+.next-bar strong { font-weight: 700; }
+.next-bar a { color: var(--river-deep); font-weight: 700; }
+
+/* SECTIONS */
+.section { padding: clamp(3rem,7vw,5.5rem) clamp(1.5rem,5vw,4rem); max-width: 1200px; margin: 0 auto; }
+.band { max-width: 100%; }
+.band > .inner { max-width: 1200px; margin: 0 auto; }
+.section-sand { background: var(--sand); }
+.section-dark { background: var(--river-deep); color: var(--white); }
+.section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--river-mid); margin-bottom: 0.75rem; }
+.section-dark .section-label { color: var(--muskoka-gold); }
+.section-title { font-family: var(--font-display); font-size: clamp(1.8rem,4vw,2.6rem); color: var(--river-deep); line-height: 1.2; margin-bottom: 1rem; }
+.section-dark .section-title { color: var(--white); }
+.section-subtitle { font-size: 1.1rem; color: var(--text-muted); font-weight: 300; max-width: 720px; line-height: 1.7; }
+.section-dark .section-subtitle { color: rgba(255,255,255,0.78); }
+.prose p { margin-bottom: 1rem; max-width: 760px; }
+.prose ul { margin: 0 0 1rem 1.25rem; max-width: 760px; }
+.prose li { margin-bottom: 0.5rem; }
+
+/* FACT CARDS */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; margin-top: 2.25rem; }
+.card { background: var(--white); border-radius: 14px; padding: 1.6rem; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; color: var(--river-deep); margin-bottom: 0.6rem; font-weight: 400; }
+.card p { color: var(--text-muted); font-size: 0.97rem; }
+.card .big { font-family: var(--font-display); font-size: 2rem; color: var(--river-blue); line-height: 1.1; margin-bottom: 0.35rem; }
+
+/* MAP */
+.map-wrap { margin-top: 2rem; display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 900px) { .map-wrap { grid-template-columns: 1fr; } }
+#map { height: 540px; border-radius: 14px; border: 1px solid rgba(0,0,0,0.1); z-index: 1; }
+@media (max-width: 600px) { #map { height: 420px; } }
+.legend { background: var(--white); border-radius: 14px; padding: 1.25rem 1.4rem; border: 1px solid rgba(0,0,0,0.06); }
+.legend h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; margin-bottom: 0.75rem; color: var(--river-deep); }
+.legend-row { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 0.8rem; font-size: 0.92rem; color: var(--text-muted); }
+.legend-row strong { color: var(--text); }
+.swatch { flex: 0 0 34px; height: 6px; border-radius: 3px; margin-top: 0.55rem; }
+.swatch.dashed { height: 0; border-top: 3px dashed #333; border-radius: 0; }
+.swatch.fill { height: 16px; margin-top: 0.15rem; border: 1.5px solid #2D5016; background: rgba(74,124,46,0.3); }
+.map-note { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.75rem; }
+.keyfacts { margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 1rem; }
+a[href^="tel:"] { white-space: nowrap; }
+.keyfact { border-left: 4px solid var(--river-mid); padding: 0.4rem 0 0.4rem 1rem; color: var(--text); }
+.keyfact.alert { border-color: var(--alert); }
+
+/* POSITION */
+.position { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; margin-top: 1.5rem; align-items: start; }
+@media (max-width: 900px) { .position { grid-template-columns: 1fr; } }
+.position-statement { font-family: var(--font-display); font-size: clamp(1.6rem,3.4vw,2.3rem); line-height: 1.25; color: var(--white); }
+.position-statement em { color: var(--muskoka-gold); font-style: normal; }
+.reasons { list-style: none; }
+.reasons li { padding: 0.75rem 0 0.75rem 2rem; position: relative; color: rgba(255,255,255,0.85); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.reasons li::before { content: '\2716'; position: absolute; left: 0; top: 0.75rem; color: var(--muskoka-gold); font-size: 0.95rem; }
+
+/* ACTIONS */
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 2.25rem; counter-reset: act; }
+.action { background: var(--white); border-radius: 14px; padding: 1.6rem 1.6rem 1.4rem; border: 1px solid rgba(0,0,0,0.06); position: relative; counter-increment: act; display: flex; flex-direction: column; }
+.action::before { content: counter(act); position: absolute; top: -14px; left: 1.4rem; width: 30px; height: 30px; border-radius: 50%; background: var(--river-blue); color: var(--white); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+.action h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; margin: 0.4rem 0 0.5rem; color: var(--river-deep); }
+.action p, .action li { font-size: 0.95rem; color: var(--text-muted); }
+.action ul { margin: 0.25rem 0 0.75rem 1.1rem; }
+.action .btn-row { margin-top: auto; padding-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.talking { background: var(--white); border-radius: 14px; padding: 1.6rem; margin-top: 2rem; border: 1px solid rgba(0,0,0,0.06); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media (max-width: 800px) { .talking { grid-template-columns: 1fr; } }
+.talking h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; color: var(--river-deep); margin-bottom: 0.6rem; }
+.talking ul { margin-left: 1.1rem; color: var(--text-muted); }
+.talking li { margin-bottom: 0.45rem; }
+
+/* EVENTS TABLE */
+.events { width: 100%; border-collapse: collapse; margin-top: 1.5rem; background: var(--white); border-radius: 14px; overflow: hidden; }
+.events th, .events td { text-align: left; padding: 0.8rem 1rem; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 0.95rem; vertical-align: top; }
+.events th { background: var(--river-blue); color: var(--white); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.events tr.closest td { background: #FFF7E0; }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: var(--muskoka-gold); color: var(--river-deep); padding: 0.15rem 0.5rem; border-radius: 4px; margin-left: 0.4rem; white-space: nowrap; }
+@media (max-width: 640px) { .events th:nth-child(3), .events td:nth-child(3) { display: none; } }
+
+/* TIMELINE */
+.timeline { list-style: none; margin-top: 2rem; position: relative; padding-left: 1.75rem; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 0.4rem; bottom: 0.4rem; width: 2px; background: rgba(255,255,255,0.2); }
+.timeline li { position: relative; padding: 0 0 1.4rem 0.5rem; }
+.timeline li::before { content: ''; position: absolute; left: -1.75rem; top: 0.35rem; width: 16px; height: 16px; border-radius: 50%; background: var(--river-deep); border: 3px solid var(--river-light); }
+.timeline li.now::before { background: var(--muskoka-gold); border-color: var(--muskoka-gold); box-shadow: 0 0 0 5px rgba(212,168,67,0.25); }
+.timeline .when { font-weight: 700; color: var(--muskoka-gold); letter-spacing: 0.04em; }
+.timeline .what { color: rgba(255,255,255,0.85); }
+
+/* DOCUMENTS */
+.doc-section { margin-top: 2rem; }
+.doc-section h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; color: var(--river-deep); margin-bottom: 0.8rem; }
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.doc { background: var(--white); border-radius: 12px; padding: 1.1rem 1.2rem; border: 1px solid rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 0.35rem; }
+.doc-type { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--river-mid); }
+.doc-name { font-weight: 600; color: var(--text); line-height: 1.35; word-break: break-word; }
+.doc-desc { font-size: 0.9rem; color: var(--text-muted); }
+.doc-meta { font-size: 0.8rem; color: #8A8A8A; }
+.doc .btn-row { display: flex; gap: 0.5rem; margin-top: 0.4rem; flex-wrap: wrap; }
+.doc-status { color: var(--text-muted); font-size: 0.95rem; margin-top: 1rem; }
+.linklist { list-style: none; margin-top: 0.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 0.75rem; }
+.linklist a { display: block; background: var(--white); border: 1px solid rgba(0,0,0,0.07); border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; color: var(--river-deep); font-weight: 600; }
+.linklist a span { display: block; font-weight: 400; font-size: 0.85rem; color: var(--text-muted); }
+.linklist a:hover { border-color: var(--river-mid); }
+
+/* FAQ */
+.faq { margin-top: 2rem; max-width: 860px; }
+.faq details { background: var(--white); border: 1px solid rgba(0,0,0,0.07); border-radius: 12px; margin-bottom: 0.75rem; }
+.faq summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 600; color: var(--river-deep); list-style: none; position: relative; padding-right: 2.5rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 1.25rem; top: 0.85rem; font-size: 1.3rem; color: var(--river-mid); }
+.faq details[open] summary::after { content: '\2013'; }
+.faq .answer { padding: 0 1.25rem 1.1rem; color: var(--text-muted); }
+
+.updates { list-style: none; margin-top: 1rem; max-width: 860px; }
+.updates li { padding: 0.6rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); color: var(--text-muted); }
+.updates strong { color: var(--text); }
+
+.footer { background: var(--river-deep); color: rgba(255,255,255,0.55); text-align: center; padding: 2rem; font-size: 0.82rem; }
+.footer a { color: var(--muskoka-gold); text-decoration: none; }
+.leaflet-popup-content { font-family: var(--font-body); font-size: 0.9rem; line-height: 1.45; }
+.map-label { background: rgba(11,32,39,0.85); color: #fff; border: none; border-radius: 4px; font-weight: 600; font-size: 0.78rem; padding: 2px 6px; box-shadow: none; }
+.map-label::before { display: none; }
+</style>
+</head>
+<body>
+
+<nav class="nav" role="navigation">
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">M</div>
+    <div class="nav-logo-text"><span>MRPOA</span> · Moon River</div>
+  </a>
+  <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="#project">The Project</a></li>
+    <li><a href="#impact">Map</a></li>
+    <li><a href="#position">Our Position</a></li>
+    <li><a href="#help">Take Action</a></li>
+    <li><a href="#documents">Documents</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="/#membership" class="nav-cta">Join MRPOA</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">&#9889; Proposed 500 kV transmission line</div>
+    <h1>Keep the Powerline Off the Upper Moon River</h1>
+    <p>Hydro One is choosing a route for a new high-voltage transmission line between Sudbury and Barrie. Two of the options in our area, <strong>Routes 2C and 2D</strong>, would cut a brand-new corridor across the Moon River about 5&nbsp;km west of Bala. <strong>MRPOA opposes both.</strong></p>
+    <div class="hero-buttons">
+      <a href="#help" class="btn btn-primary">How you can help</a>
+      <a href="#impact" class="btn btn-outline">See the route map &#8595;</a>
+    </div>
+  </div>
+</header>
+
+<div class="next-bar" id="nextBar" hidden></div>
+
+<!-- THE PROJECT -->
+<section class="section" id="project">
+  <div class="section-label">The project in brief</div>
+  <h2 class="section-title">What Hydro One is proposing</h2>
+  <p class="section-subtitle">The Sudbury Barrie Transmission Line is a provincially designated priority project. Hydro One is now studying route alternatives through a Class Environmental Assessment and expects to announce its preferred route in 2027.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="big">500 kV</div>
+      <h3>A new high-voltage line</h3>
+      <p>A new single-circuit, 500-kilovolt line of about 300&nbsp;km from Hanmer Transformer Station (Sudbury) to Essa Transformer Station (near Barrie), plus a new midpoint station.</p>
+    </div>
+    <div class="card">
+      <div class="big">2 lines</div>
+      <h3>A second line is planned</h3>
+      <p>The province also directed Hydro One to do development work on a second 500&nbsp;kV line. Its in-service date will be set by Ontario's grid operator, the IESO.</p>
+    </div>
+    <div class="card">
+      <div class="big">2032</div>
+      <h3>Target in-service date</h3>
+      <p>Preferred route and draft Environmental Study Report expected in 2027, Ontario Energy Board approval in 2028–29, construction from 2029.</p>
+    </div>
+    <div class="card">
+      <div class="big">New towers</div>
+      <h3>Not a simple add-on</h3>
+      <p>Hydro One says existing towers can't safely carry another circuit, so new structures are needed. It says it will follow existing corridors <em>where possible</em>, but that may not be feasible everywhere.</p>
+    </div>
+  </div>
+  <div class="prose" style="margin-top:2rem">
+    <p><strong>Why Hydro One says it's needed:</strong> Hydro One says the line will strengthen the connection between northern and southern Ontario, relieve an existing bottleneck, and support growth in mining, industry and communities. Nearby First Nations may hold up to a 50% equity stake in the line. Because the province has declared it a priority project, the Ontario Energy Board must accept that the line is needed. <strong>The route is what's still being decided, and that's where our voices count.</strong></p>
+  </div>
+</section>
+
+<!-- IMPACT / MAP -->
+<section class="band section-sand" id="impact">
+  <div class="inner section">
+    <div class="section-label">What it means for the Moon River</div>
+    <h2 class="section-title">Where the route options cross our river</h2>
+    <p class="section-subtitle">Hydro One released its route alternatives on November 9, 2026. In our stretch (their "Segment 2") there are four options. Zoom in to see how close they come to your property.</p>
+    <div class="map-wrap">
+      <div>
+        <div id="map" role="region" aria-label="Map of proposed transmission line routes near the Moon River"></div>
+        <p class="map-note">Lines are traced from Hydro One's public route map and simplified for display. Shaded bands show the right-of-way Hydro One has drawn. Check <a href="https://gis.dillon.ca/maps/apps/experiencebuilder/experience/?id=b839ebd5a14e4d8580c39778d99d4d7f" target="_blank" rel="noopener">Hydro One's interactive map</a> for the official version.</p>
+      </div>
+      <div class="legend">
+        <h3>Map legend</h3>
+        <div class="legend-row"><span class="swatch" style="background:#E0A800;box-shadow:0 0 0 1.5px #5c4600"></span><div><strong>Route 2C</strong>: MRPOA opposes. Crosses the upper Moon River west of Bala.</div></div>
+        <div class="legend-row"><span class="swatch" style="background:#6A3D9A"></span><div><strong>Route 2D</strong>: MRPOA opposes. Same river crossing as 2C, then heads south-east.</div></div>
+        <div class="legend-row"><span class="swatch" style="background:#E8701A"></span><div><strong>Routes 2A &amp; 2B</strong>: share one alignment here, crossing the river west of Highway&nbsp;400.</div></div>
+        <div class="legend-row"><span class="swatch dashed"></span><div><strong>Existing hydro corridor</strong>: Hydro One's current 500&nbsp;kV and 230&nbsp;kV lines.</div></div>
+        <div class="legend-row"><span class="swatch fill"></span><div><strong>Conservation reserves</strong>: Moon River and Lower Moon River.</div></div>
+      </div>
+    </div>
+    <div class="keyfacts">
+      <div class="keyfact alert"><strong>Routes 2C and 2D</strong> share one alignment across the upper Moon River about 5&nbsp;km west of Bala, in the Township of Muskoka Lakes.</div>
+      <div class="keyfact alert">That crossing is a <strong>brand-new corridor</strong>, roughly 5–7&nbsp;km east of Hydro One's existing transmission lines.</div>
+      <div class="keyfact">The right-of-way band Hydro One has drawn is roughly <strong>150 metres wide</strong>, cleared for new steel towers.</div>
+      <div class="keyfact">Near the Moon River, <strong>none of the four options</strong> uses the existing hydro corridor where it crosses the river.</div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITION -->
+<section class="band section-dark" id="position">
+  <div class="inner section">
+    <div class="section-label">Our position</div>
+    <h2 class="section-title">MRPOA opposes Routes 2C and 2D</h2>
+    <div class="position">
+      <p class="position-statement">We are asking Hydro One to <em>remove Routes 2C and 2D from consideration</em> and keep this line off the upper Moon River.</p>
+      <ul class="reasons">
+        <li>They would cut a brand-new transmission corridor through the stretch of river our members live on and use every day.</li>
+        <li>A cleared right-of-way roughly 150&nbsp;m wide, with large steel towers, would permanently change the views and character of the river.</li>
+        <li>New clearing through forest and shoreline would affect wildlife habitat and the river environment.</li>
+        <li>Members are concerned about the effects on their properties, their enjoyment of the river, and the recreation and tourism the area depends on.</li>
+        <li>Hydro One already has an established transmission corridor in this area.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TAKE ACTION -->
+<section class="section" id="help">
+  <div class="section-label">Take action</div>
+  <h2 class="section-title">How you can help</h2>
+  <p class="section-subtitle">Hydro One hasn't published a comment deadline, but it plans to pick a preferred route in 2027. Comments made <strong>now</strong>, while the alternatives are being evaluated, have the most influence.</p>
+
+  <div class="actions">
+    <div class="action">
+      <h3>Go to an open house</h3>
+      <p>Hydro One is holding open houses on the route alternatives now. <strong>There's no Muskoka Lakes session this round</strong>. The closest are in Seguin and Port Severn, and there's a virtual session on December&nbsp;8.</p>
+      <div class="btn-row"><a class="btn btn-dark btn-sm" href="#openhouses">See dates &amp; locations</a></div>
+    </div>
+    <div class="action">
+      <h3>Pin your concerns on Hydro One's map</h3>
+      <p>Hydro One's interactive map has an <strong>Add Comment</strong> button. Drop a pin on your property or a favourite view, explain what would be lost, and upload photos.</p>
+      <div class="btn-row"><a class="btn btn-dark btn-sm" href="https://gis.dillon.ca/maps/apps/experiencebuilder/experience/?id=b839ebd5a14e4d8580c39778d99d4d7f" target="_blank" rel="noopener">Open Hydro One's map</a></div>
+    </div>
+    <div class="action">
+      <h3>Email Hydro One</h3>
+      <p>Write to Hydro One's community relations team and ask to be added to the project contact list. Use your own words. The talking points below can help.</p>
+      <p><a href="mailto:Community.Relations@HydroOne.com">Community.Relations@HydroOne.com</a> &middot; <a href="tel:18773456799">1-877-345-6799</a></p>
+      <div class="btn-row"><a class="btn btn-dark btn-sm" id="mailtoBtn" href="mailto:Community.Relations@HydroOne.com">Start an email</a></div>
+    </div>
+    <div class="action">
+      <h3>Tell your elected officials</h3>
+      <p>Let them know where you stand:</p>
+      <ul>
+        <li><a href="https://www.muskokalakes.ca/" target="_blank" rel="noopener">Township of Muskoka Lakes</a> council</li>
+        <li><a href="https://www.muskoka.on.ca/" target="_blank" rel="noopener">District Municipality of Muskoka</a></li>
+        <li>MPP Graydon Smith, Parry Sound&ndash;Muskoka: <a href="tel:18887011176">1-888-701-1176</a> &middot; <a href="https://www.ola.org/en/members/all/graydon-smith" target="_blank" rel="noopener">contact page</a></li>
+      </ul>
+    </div>
+    <div class="action">
+      <h3>Send us your photos &amp; stories</h3>
+      <p>Photos of the views, shoreline and wildlife near the proposed crossing help show what's at stake. Send them, with permission to share, to MRPOA.</p>
+      <div class="btn-row"><a class="btn btn-dark btn-sm" href="mailto:pres@mrpoa.org?subject=Powerline%20%E2%80%94%20photos%20and%20stories">Email MRPOA</a></div>
+    </div>
+    <div class="action">
+      <h3>Join MRPOA &amp; stay informed</h3>
+      <p>The more members we have, the stronger our voice. Members hear about new developments, deadlines and meetings first.</p>
+      <div class="btn-row"><a class="btn btn-primary btn-sm" href="/#membership">Become a member</a> <a class="btn btn-dark btn-sm" href="https://www.facebook.com/MRPOABALA" target="_blank" rel="noopener">Follow on Facebook</a></div>
+    </div>
+  </div>
+
+  <div class="talking">
+    <div>
+      <h3>Talking points for your comments</h3>
+      <ul>
+        <li>Say who you are: "I own property on the Moon River at&nbsp;…" (or how you use the river).</li>
+        <li>State clearly: "I oppose Routes 2C and 2D for the Sudbury Barrie Transmission Line."</li>
+        <li>Explain what you'd lose: views, quiet, wildlife, shoreline, the reason you're here.</li>
+        <li>Ask Hydro One to remove Routes 2C and 2D from consideration.</li>
+        <li>Ask to be added to the project contact list and told about every decision.</li>
+        <li>Ask Hydro One to hold an open house in Bala / Muskoka Lakes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Questions to ask at an open house</h3>
+      <ul>
+        <li>How many towers would be near the Moon River on Routes 2C and 2D, and how tall would they be?</li>
+        <li>How wide would the cleared right-of-way be at the river crossing?</li>
+        <li>Why can't the existing hydro corridor be used to cross the Moon River?</li>
+        <li>How will impacts on views, recreation and property values be assessed and weighed?</li>
+        <li>When and how will affected property owners be contacted?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN HOUSES -->
+<section class="band section-sand" id="openhouses">
+  <div class="inner section">
+    <div class="section-label">Hydro One open houses</div>
+    <h2 class="section-title">Upcoming sessions on the route alternatives</h2>
+    <p class="section-subtitle">Drop in any time during the posted hours. Past sessions disappear from this list automatically. Confirm details on <a href="https://www.hydroone.com/about/corporate-information/major-projects/sudbury-barrie-transmission-line" target="_blank" rel="noopener">Hydro One's project page</a>, where you can also register for the virtual session.</p>
+    <table class="events" aria-label="Upcoming Hydro One open houses">
+      <thead><tr><th>Date</th><th>Location</th><th>Time</th></tr></thead>
+      <tbody id="eventsBody"></tbody>
+    </table>
+    <p class="doc-status" id="eventsEmpty" hidden>No upcoming open houses are scheduled right now. Check back here or on Hydro One's project page for the next round.</p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="band section-dark" id="timeline">
+  <div class="inner section">
+    <div class="section-label">Timeline</div>
+    <h2 class="section-title">Where we are in the process</h2>
+    <p class="section-subtitle">Hydro One's anticipated schedule, which is subject to change.</p>
+    <ul class="timeline">
+      <li><div class="when">Spring–summer 2026</div><div class="what">Project announced. First and second rounds of open houses (including Bala on Aug&nbsp;1). Study area narrowed.</div></li>
+      <li class="now"><div class="when">Nov 2026 &middot; we are here</div><div class="what">Route alternatives released Nov&nbsp;9. Open houses on the alternatives. <strong>Best time to comment.</strong></div></li>
+      <li><div class="when">2027</div><div class="what">Hydro One announces its preferred route and publishes a draft Environmental Study Report for public comment.</div></li>
+      <li><div class="when">2028–2029</div><div class="what">Final Environmental Study Report. Ontario Energy Board "leave to construct" review. Detailed design.</div></li>
+      <li><div class="when">2029</div><div class="what">Construction begins.</div></li>
+      <li><div class="when">2032</div><div class="what">Line in service.</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DOCUMENTS -->
+<section class="section" id="documents">
+  <div class="section-label">Documents &amp; resources</div>
+  <h2 class="section-title">Library</h2>
+  <p class="section-subtitle">MRPOA letters, maps, templates and news coverage. This list updates automatically as new documents are added.</p>
+  <div id="docsRoot"><p class="doc-status">Loading documents&hellip;</p></div>
+
+  <div class="doc-section">
+    <h3>Key Hydro One links</h3>
+    <ul class="linklist">
+      <li><a href="https://www.hydroone.com/about/corporate-information/major-projects/sudbury-barrie-transmission-line" target="_blank" rel="noopener">Project page<span>Hydro One: Sudbury Barrie Transmission Line</span></a></li>
+      <li><a href="https://gis.dillon.ca/maps/apps/experiencebuilder/experience/?id=b839ebd5a14e4d8580c39778d99d4d7f" target="_blank" rel="noopener">Interactive route map<span>Zoom in and add comments with photos</span></a></li>
+      <li><a href="https://www.hydroone.com/abouthydroone/CorporateInformation/majorprojects/Sudbury-to-Barrie/Documents/Sudbury-Barrie-Transmission-Line-Alternative-Routes-Map.pdf" target="_blank" rel="noopener">Route alternatives map (PDF)<span>All segments, Sudbury to Barrie</span></a></li>
+      <li><a href="https://www.hydroone.com/abouthydroone/CorporateInformation/majorprojects/Sudbury-to-Barrie/Documents/Sudbury-Barrie-Notice-November-2026.pdf" target="_blank" rel="noopener">Notice of Route Alternatives (PDF)<span>November 2026 notice and open house invitation</span></a></li>
+      <li><a href="https://www.hydroone.com/about/corporate-information/major-projects/class-environmental-assessment" target="_blank" rel="noopener">Class Environmental Assessment<span>How Hydro One's approval process works</span></a></li>
+      <li><a href="https://ero.ontario.ca/notice/025-0656" target="_blank" rel="noopener">Ontario's priority-project decision<span>Environmental Registry of Ontario, notice 025-0656</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band section-sand" id="faq">
+  <div class="inner section">
+    <div class="section-label">Questions</div>
+    <h2 class="section-title">Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Can the line be stopped?</summary><div class="answer">Unlikely. The Ontario government has declared it a priority project, which means the Ontario Energy Board must accept that it is needed. What is still open is <strong>where</strong> it goes, and Hydro One is required to consider public input when it chooses the route.</div></details>
+      <details><summary>Why is Hydro One building it?</summary><div class="answer">Hydro One says the line will strengthen the electricity system between northern and southern Ontario, relieve an existing bottleneck, and support growth in mining, industry and communities. Ontario's grid operator (IESO) concluded that new lines between Barrie and Sudbury were the most economical way to meet growing demand.</div></details>
+      <details><summary>Won't it just follow the existing hydro corridor?</summary><div class="answer">Not necessarily. Hydro One says it looks to follow existing corridors where possible, but that this may not be feasible everywhere. The existing towers can't carry the new line, so new structures are needed either way. Near the Moon River, none of the four route alternatives uses the existing corridor where it crosses the river.</div></details>
+      <details><summary>Which routes affect MRPOA members?</summary><div class="answer">Routes 2C and 2D share one alignment across the upper Moon River about 5&nbsp;km west of Bala, in the Township of Muskoka Lakes. That's the stretch our members live on, and why MRPOA opposes both routes. Routes 2A and 2B cross the river further downstream, west of Highway&nbsp;400.</div></details>
+      <details><summary>Is there a deadline to comment?</summary><div class="answer">Hydro One hasn't published one for this round. It expects to announce a preferred route in 2027, followed by a formal comment period on a draft Environmental Study Report. Commenting <strong>now</strong>, before the preferred route is chosen, has the most influence.</div></details>
+      <details><summary>Is this one line or two?</summary><div class="answer">The first 500&nbsp;kV line is planned for 2032. The province also directed Hydro One to do development work on a second 500&nbsp;kV line, with its timing to be set by the IESO.</div></details>
+      <details><summary>How accurate is the map on this page?</summary><div class="answer">The routes are traced from Hydro One's public route data and simplified so the page loads quickly. Use it to see roughly where the options run. For exact locations, use Hydro One's interactive map or ask the project team.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- UPDATES -->
+<section class="section" id="updates">
+  <div class="section-label">Updates</div>
+  <h2 class="section-title">Latest news</h2>
+  <ul class="updates">
+    <li><strong>November 29, 2026:</strong> MRPOA launches this page and announces its opposition to Routes 2C and 2D.</li>
+    <li><strong>November 9, 2026:</strong> Hydro One releases route alternatives and announces open houses.</li>
+  </ul>
+  <p style="margin-top:1.5rem;color:var(--text-muted)">Questions or information to share? Email <a href="mailto:pres@mrpoa.org">pres@mrpoa.org</a>.</p>
+</section>
+
+<footer class="footer">
+  <p>&copy; 2026 Moon River Property Owners' Association &middot; Bala, Muskoka &middot; <a href="/">mrpoa.org</a> &middot; <a href="https://www.facebook.com/MRPOABALA" target="_blank" rel="noopener">Facebook</a></p>
+  <p style="margin-top:0.4rem">Project information is from Hydro One's public materials. Map data &copy; OpenStreetMap contributors; route alternatives from Hydro One's public route map; conservation reserves from Ontario GeoHub.</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+// ===== CONFIG =====
+// Paste the Apps Script web app URL here once it is deployed (ends in /exec).
+const DRIVE_FEED_URL = '';
+// Public "Website (public)" folder in the MRPOA Powerline Drive folder.
+const DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1g4UqL3wC2Vk3tq9PFJDfgfVuuj8LHOXx';
+
+// Hydro One open houses (Eastern Time). Past sessions hide automatically.
+const OPEN_HOUSES = [
+  { start: '2026-11-30T15:30:00-05:00', end: '2026-11-30T19:30:00-05:00', place: 'Seguin', venue: 'Humphrey Community Centre', closest: true },
+  { start: '2026-12-01T15:30:00-05:00', end: '2026-12-01T19:30:00-05:00', place: 'Port Severn (Georgian Bay Township)', venue: 'Baxter Ward Community Centre', closest: true },
+  { start: '2026-12-02T15:30:00-05:00', end: '2026-12-02T19:30:00-05:00', place: 'Barrie', venue: 'General John Hayter Southshore Community Centre' },
+  { start: '2026-12-03T15:30:00-05:00', end: '2026-12-03T19:30:00-05:00', place: 'Parry Sound', venue: 'Bobby Orr Community Centre' },
+  { start: '2026-12-05T11:00:00-05:00', end: '2026-12-05T15:00:00-05:00', place: 'French River (Noëlville)', venue: 'Noëlville Community Centre' },
+  { start: '2026-12-07T15:30:00-05:00', end: '2026-12-07T19:30:00-05:00', place: 'Sudbury', venue: 'Centennial Arena' },
+  { start: '2026-12-08T18:00:00-05:00', end: '2026-12-08T19:00:00-05:00', place: 'Virtual (Microsoft Teams)', venue: 'Register on Hydro One’s project page', closest: true, virtual: true },
+  { start: '2026-12-10T16:00:00-05:00', end: '2026-12-10T19:00:00-05:00', place: 'Springwater (Minesing)', venue: 'Minesing Community Centre, 2347 Ronald Road' }
+];
+
+// ===== NAV =====
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open')));
+
+// ===== HELPERS =====
+function el(tag, attrs, children) {
+  const n = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'text') n.textContent = v; else if (k === 'class') n.className = v; else n.setAttribute(k, v);
+  }
+  (children || []).forEach(c => n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+  return n;
+}
+const TZ = 'America/Toronto';
+const fmtDate = d => d.toLocaleDateString('en-CA', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric' });
+const fmtTime = d => d.toLocaleTimeString('en-CA', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(/\./g, '');
+
+// ===== OPEN HOUSES + NEXT BAR =====
+(function () {
+  const now = new Date();
+  const upcoming = OPEN_HOUSES.map(e => ({ ...e, s: new Date(e.start), e2: new Date(e.end) })).filter(e => e.e2 > now);
+  const body = document.getElementById('eventsBody');
+  if (!upcoming.length) {
+    document.querySelector('.events').hidden = true;
+    document.getElementById('eventsEmpty').hidden = false;
+  }
+  upcoming.forEach(e => {
+    const place = el('td', null, [el('strong', { text: e.place })]);
+    if (e.closest) place.appendChild(el('span', { class: 'tag', text: e.virtual ? 'From home' : 'Closest to us' }));
+    place.appendChild(el('br'));
+    place.appendChild(el('span', { text: e.venue, style: 'color:var(--text-muted);font-size:0.9rem' }));
+    const tr = el('tr', e.closest ? { class: 'closest' } : null, [
+      el('td', { text: fmtDate(e.s) }),
+      place,
+      el('td', { text: fmtTime(e.s) + '–' + fmtTime(e.e2) })
+    ]);
+    body.appendChild(tr);
+  });
+  const nextClose = upcoming.find(e => e.closest);
+  const bar = document.getElementById('nextBar');
+  if (nextClose) {
+    bar.hidden = false;
+    bar.appendChild(el('strong', { text: 'Next chance to speak up: ' }));
+    bar.appendChild(document.createTextNode(fmtDate(nextClose.s) + ', ' + fmtTime(nextClose.s) + '–' + fmtTime(nextClose.e2) + ' · ' + nextClose.place + ' · '));
+    bar.appendChild(el('a', { href: '#openhouses', text: 'All dates' }));
+  }
+})();
+
+// ===== PREFILLED EMAIL =====
+(function () {
+  const subject = 'Sudbury Barrie Transmission Line – I oppose Routes 2C and 2D (Moon River)';
+  const body = 'To the Sudbury Barrie Transmission Line project team,\n\n' +
+    'I [own property / spend time] on the Moon River near Bala at [your address or area].\n\n' +
+    'I oppose Routes 2C and 2D. They would cut a new transmission corridor across the upper Moon River west of Bala. [Tell them, in your own words, what this would mean to you.]\n\n' +
+    'Please remove Routes 2C and 2D from consideration, add me to the project contact list, and hold an open house in Bala / Muskoka Lakes.\n\n' +
+    'Sincerely,\n[Your name]\n[Your contact information]';
+  document.getElementById('mailtoBtn').href = 'mailto:Community.Relations@HydroOne.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+})();
+
+// ===== MAP =====
+(function () {
+  if (typeof L === 'undefined') {
+    document.getElementById('map').innerHTML = '<p style="padding:1rem">The map could not load. View the routes on <a href="https://gis.dillon.ca/maps/apps/experiencebuilder/experience/?id=b839ebd5a14e4d8580c39778d99d4d7f">Hydro One’s interactive map</a>.</p>';
+    return;
+  }
+  const map = L.map('map', { scrollWheelZoom: false }).setView([45.055, -79.73], 11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  map.on('focus', () => map.scrollWheelZoom.enable());
+  map.on('blur', () => map.scrollWheelZoom.disable());
+
+  const COLORS = { '2A/2B': '#E8701A', '2C': '#E0A800', '2D': '#6A3D9A' };
+  const POPUPS = {
+    '2C': '<strong>Route 2C</strong> (Hydro One alternative)<br>Crosses the upper Moon River about 5&nbsp;km west of Bala, in the Township of Muskoka Lakes. <strong>MRPOA opposes this route.</strong>',
+    '2D': '<strong>Route 2D</strong> (Hydro One alternative)<br>Shares Route 2C’s crossing of the upper Moon River, then heads south-east. <strong>MRPOA opposes this route.</strong>',
+    '2A/2B': '<strong>Routes 2A &amp; 2B</strong> (Hydro One alternatives)<br>Share one alignment here, crossing the Moon River west of Highway&nbsp;400 through conservation reserve lands.'
+  };
+
+  fetch('routes.geojson').then(r => r.json()).then(data => {
+    const byKind = k => ({ type: 'FeatureCollection', features: data.features.filter(f => f.properties.kind === k) });
+    L.geoJSON(byKind('reserve'), {
+      style: { color: '#2D5016', weight: 1, fillColor: '#4A7C2E', fillOpacity: 0.28 },
+      onEachFeature: (f, layer) => layer.bindPopup('<strong>' + f.properties.name + '</strong><br>Provincially regulated conservation reserve.')
+    }).addTo(map);
+    L.geoJSON(byKind('row'), {
+      style: f => ({ color: COLORS[f.properties.route], weight: 0.5, fillColor: COLORS[f.properties.route], fillOpacity: 0.22 }),
+      onEachFeature: (f, layer) => layer.bindPopup(POPUPS[f.properties.route] + '<br><em>Shaded band: right-of-way drawn by Hydro One.</em>')
+    }).addTo(map);
+    L.geoJSON(byKind('existing'), {
+      style: { color: '#222', weight: 2.5, dashArray: '6 6' },
+      onEachFeature: (f, layer) => layer.bindPopup('<strong>Existing Hydro One corridor</strong><br>Current 500&nbsp;kV and 230&nbsp;kV transmission lines.')
+    }).addTo(map);
+    // draw opposed routes last so they sit on top
+    ['2A/2B', '2D', '2C'].forEach(rt => {
+      const fc = { type: 'FeatureCollection', features: data.features.filter(f => f.properties.kind === 'route' && f.properties.route === rt) };
+      if (rt === '2C') L.geoJSON(fc, { style: { color: '#5c4600', weight: 7, opacity: 0.6 }, interactive: false }).addTo(map);
+      L.geoJSON(fc, {
+        style: { color: COLORS[rt], weight: rt === '2A/2B' ? 3.5 : 4.5 },
+        onEachFeature: (f, layer) => layer.bindPopup(POPUPS[rt])
+      }).addTo(map);
+    });
+  }).catch(() => {
+    document.querySelector('.map-note').insertAdjacentHTML('afterbegin', '<strong>Route lines could not be loaded.</strong> ');
+  });
+
+  [[45.0167, -79.6158, 'Bala'], [45.1302, -79.7822, 'MacTier']].forEach(([lat, lng, name]) => {
+    L.circleMarker([lat, lng], { radius: 5, color: '#0B2027', fillColor: '#fff', fillOpacity: 1, weight: 2 })
+      .bindTooltip(name, { permanent: true, direction: 'right', className: 'map-label', offset: [6, 0] }).addTo(map);
+  });
+})();
+
+// ===== DOCUMENTS (Google Drive feed) =====
+(function () {
+  const root = document.getElementById('docsRoot');
+  const TYPE_LABELS = {
+    'application/pdf': 'PDF', 'application/vnd.google-apps.document': 'Document', 'application/vnd.google-apps.spreadsheet': 'Spreadsheet',
+    'application/vnd.google-apps.presentation': 'Slides', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'Word',
+    'application/msword': 'Word', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'Excel', 'text/plain': 'Text'
+  };
+  const typeLabel = m => TYPE_LABELS[m] || (m && m.startsWith('image/') ? 'Image' : m && m.startsWith('video/') ? 'Video' : 'File');
+  const fmtSize = b => !b ? '' : b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+
+  function fallback(msg) {
+    root.innerHTML = '';
+    root.appendChild(el('p', { class: 'doc-status' }, [msg + ' ', el('a', { href: DRIVE_FOLDER_URL, target: '_blank', rel: 'noopener', text: 'Browse the document folder on Google Drive' }), '.']));
+  }
+  if (!DRIVE_FEED_URL) { fallback('Our document library is being set up.'); return; }
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
+  fetch(DRIVE_FEED_URL, { signal: ctrl.signal }).then(r => r.json()).then(feed => {
+    clearTimeout(timer);
+    root.innerHTML = '';
+    const sections = (feed.sections || []).filter(s => s.files && s.files.length);
+    if (!sections.length) { fallback('No documents have been posted yet.'); return; }
+    sections.forEach(s => {
+      const grid = el('div', { class: 'doc-grid' });
+      s.files.forEach(f => {
+        const meta = [f.modified ? 'Updated ' + new Date(f.modified).toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' }) : '', fmtSize(f.size)].filter(Boolean).join(' · ');
+        const btns = el('div', { class: 'btn-row' }, [el('a', { class: 'btn btn-dark btn-sm', href: f.viewUrl, target: '_blank', rel: 'noopener', text: 'View' })]);
+        if (f.downloadUrl) btns.appendChild(el('a', { class: 'btn btn-primary btn-sm', href: f.downloadUrl, target: '_blank', rel: 'noopener', text: 'Download' }));
+        const card = el('div', { class: 'doc' }, [el('div', { class: 'doc-type', text: typeLabel(f.mimeType) }), el('div', { class: 'doc-name', text: f.name })]);
+        if (f.description) card.appendChild(el('div', { class: 'doc-desc', text: f.description }));
+        if (meta) card.appendChild(el('div', { class: 'doc-meta', text: meta }));
+        card.appendChild(btns);
+        grid.appendChild(card);
+      });
+      root.appendChild(el('div', { class: 'doc-section' }, [el('h3', { text: s.name }), grid]));
+    });
+    root.appendChild(el('p', { class: 'doc-status' }, [el('a', { href: feed.folderUrl || DRIVE_FOLDER_URL, target: '_blank', rel: 'noopener', text: 'Browse all documents on Google Drive' })]));
+  }).catch(() => { clearTimeout(timer); fallback('The document list couldn’t load right now.'); });
+})();
+</script>
+</body>
+</html>
