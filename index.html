@@ -145,6 +145,25 @@ body {
     url('https://lh3.googleusercontent.com/pw/AP1GczOujnx5gubugHGOuvwpaRkhmw4aD7YASkvSt8YKD4GQ4LodPD4gOg4R9hPc2ITxbAMcO4mz8LdMdj040RzhNpGF5HrJA9KL6rs5HpYi5UIW5va4RPJc=w2400') center/cover no-repeat;
 }
 
+/* ===== POWERLINE ALERT ===== */
+.powerline-banner {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  background: var(--muskoka-gold); color: var(--river-deep);
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  text-decoration: none; text-align: center;
+  font-size: 1rem; line-height: 1.45;
+  transition: background 0.2s;
+}
+.powerline-banner:hover { background: var(--muskoka-warm); }
+.powerline-banner-tag {
+  background: #B3261E; color: var(--white);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.25rem 0.7rem; border-radius: 100px; white-space: nowrap;
+}
+.powerline-banner-cta { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.nav-links a.nav-alert { color: var(--muskoka-gold); }
+
 /* ===== PHOTO STRIP ===== */
 .photo-strip {
   display: grid;
@@ -811,6 +830,7 @@ body {
     <li><a href="#stewardship">Stewardship</a></li>
     <li><a href="#water">Water Testing</a></li>
     <li><a href="#gallery">Gallery</a></li>
+    <li><a href="/powerline/" class="nav-alert">Powerline</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#membership" class="nav-cta">Join MRPOA</a></li>
   </ul>
@@ -830,6 +850,13 @@ body {
   </div>
   <div class="scroll-down"><span></span></div>
 </header>
+
+<!-- ===== POWERLINE ALERT ===== -->
+<a href="/powerline/" class="powerline-banner">
+  <span class="powerline-banner-tag">&#9889; Action needed</span>
+  <span class="powerline-banner-text">Hydro One's proposed 500&nbsp;kV transmission line: Routes 2C and 2D would cross the upper Moon River west of Bala. <strong>MRPOA opposes both.</strong></span>
+  <span class="powerline-banner-cta">Learn more &amp; take action &rarr;</span>
+</a>
 
 <!-- ===== PHOTO STRIP — Real MRPOA Event Photos ===== -->
 <div class="photo-strip" style="overflow:hidden;">
