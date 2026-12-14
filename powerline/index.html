@@ -98,6 +98,39 @@ a:hover { color: var(--river-mid); }
 .nav-links a.nav-petition { color: var(--white); background: var(--alert); font-weight: 700; }
 .nav-links a.nav-petition:hover { background: #8F1E18; }
 
+/* BALA INFO SESSION (Dec 17, 2026) */
+.session-band { background: linear-gradient(135deg, var(--river-deep) 0%, var(--river-blue) 100%); color: var(--white); border-bottom: 4px solid var(--muskoka-gold); }
+.session-band .inner { max-width: 1200px; margin: 0 auto; padding: clamp(2.25rem,5vw,3.5rem) clamp(1.5rem,5vw,4rem); display: grid; grid-template-columns: 1.25fr 1fr; grid-template-areas: "intro card" "details card"; gap: 0 3rem; align-items: start; }
+.session-intro { grid-area: intro; } .session-details { grid-area: details; } .session-card { grid-area: card; }
+@media (max-width: 860px) { .session-band .inner { grid-template-columns: 1fr; grid-template-areas: "intro" "card" "details"; } .session-card { margin: 0.6rem 0 0.4rem; } }
+.session-kicker { display: inline-block; background: var(--muskoka-gold); color: var(--river-deep); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 0.9rem; }
+.session-band h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.7rem,3.8vw,2.5rem); line-height: 1.18; margin-bottom: 0.8rem; }
+.session-band p { color: rgba(255,255,255,0.88); margin-bottom: 0.9rem; }
+.session-band h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muskoka-warm); margin: 1.3rem 0 0.5rem; }
+.session-steps { list-style: none; counter-reset: step; }
+.session-steps li { counter-increment: step; position: relative; padding: 0.3rem 0 0.3rem 2.1rem; color: rgba(255,255,255,0.88); }
+.session-steps li::before { content: counter(step); position: absolute; left: 0; top: 0.35rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: rgba(255,255,255,0.14); color: var(--muskoka-gold); font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+.session-asks { margin-left: 1.1rem; color: rgba(255,255,255,0.8); font-size: 0.95rem; }
+.session-asks li { margin-bottom: 0.3rem; }
+.session-card { background: var(--white); color: var(--text); border-radius: 16px; padding: 1.6rem 1.6rem 1.4rem; box-shadow: 0 10px 32px rgba(0,0,0,0.3); }
+.session-when { font-family: var(--font-display); font-size: clamp(1.6rem,3.2vw,2rem); color: var(--river-deep); line-height: 1.15; }
+.session-time { font-size: 1.15rem; font-weight: 600; color: var(--river-blue); margin: 0.15rem 0 0.2rem; }
+.session-where { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.1rem; }
+.btn-teams { width: 100%; justify-content: center; background: #4B53BC; color: var(--white); font-size: 1.1rem; font-weight: 700; padding: 1rem 1.4rem; border-radius: 10px; box-shadow: 0 5px 18px rgba(75,83,188,0.35); }
+.btn-teams:hover { background: #3A4199; color: var(--white); transform: translateY(-2px); }
+.session-codes { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.9rem; margin: 1rem 0 0.4rem; font-size: 0.95rem; }
+.session-codes dt { color: var(--text-muted); }
+.session-codes dd { font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.02em; color: var(--river-deep); }
+.session-cal { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.btn-light { background: var(--sand); color: var(--river-deep); border: 1px solid rgba(0,0,0,0.08); }
+.btn-light:hover { background: #ECE4D6; color: var(--river-deep); }
+.session-q { border-top: 1px solid rgba(0,0,0,0.08); margin-top: 1.2rem; padding-top: 1.1rem; }
+.session-q strong { color: var(--river-deep); }
+.session-q p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.7rem; }
+.session-note { font-size: 0.85rem; color: var(--text-muted); background: #FFF7E0; border-left: 3px solid var(--muskoka-gold); padding: 0.55rem 0.75rem; border-radius: 6px; margin-top: 1rem; }
+
+.session-band[hidden] { display: none; }
+
 /* NEXT-DATE BAR */
 .next-bar { background: var(--muskoka-gold); color: var(--river-deep); text-align: center; padding: 0.9rem clamp(1rem,4vw,3rem); font-size: 1rem; font-weight: 500; }
 .next-bar strong { font-weight: 700; }
@@ -256,6 +289,53 @@ a[href^="tel:"] { white-space: nowrap; }
   </div>
 </header>
 
+<!-- BALA INFO SESSION: hides itself after 2026-12-17T18:00:00-05:00 -->
+<section class="session-band" id="session" data-hide-after="2026-12-17T18:00:00-05:00">
+  <div class="inner">
+    <div class="session-intro">
+      <div class="session-kicker">&#128197; Just for our community</div>
+      <h2>Ask Hydro One your questions: virtual info session for Bala &amp; the Moon River</h2>
+      <p>Hydro One has agreed to hold an online information session just for Bala and the Moon River community. Its proposed corridor through the Moon Chutes could have lasting consequences for the Chutes, the Moon River and the whole Bala Reach. <strong>A strong turnout shows Hydro One that this is not just a line on a map.</strong></p>
+    </div>
+    <div class="session-details">
+      <h3>How the hour will run</h3>
+      <ol class="session-steps">
+        <li>A short overview from Hydro One</li>
+        <li>Answers to the questions sent in advance</li>
+        <li>Live Q&amp;A</li>
+      </ol>
+      <h3>What MRPOA has asked Hydro One for</h3>
+      <ul class="session-asks">
+        <li>Keep the introduction to 10 minutes and put questions ahead of a slide show.</li>
+        <li>Answer first the five questions the MRPOA board hears most often.</li>
+        <li>Give written answers to every question that isn't reached during the session.</li>
+      </ul>
+    </div>
+    <div class="session-card">
+      <div class="session-when">Thursday, December&nbsp;17</div>
+      <div class="session-time">3:00 to 4:00&nbsp;PM (Eastern)</div>
+      <div class="session-where">Online on Microsoft Teams &middot; no registration needed</div>
+      <a class="btn btn-teams" href="https://teams.microsoft.com/meet/2555599591730682?p=mRsBMdf5bctEFAS3gD" target="_blank" rel="noopener">Join on Microsoft Teams &rarr;</a>
+      <dl class="session-codes">
+        <dt>Meeting ID</dt><dd>255 559 959 173 068 2</dd>
+        <dt>Passcode</dt><dd>U6Gm95jx</dd>
+      </dl>
+      <div class="session-cal">
+        <a class="btn btn-light btn-sm" href="hydro-one-bala-session-2026-12-17.ics" download>&#128197; Add to calendar</a>
+        <a class="btn btn-light btn-sm" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Hydro%20One%20info%20session%20for%20Bala%20%26%20the%20Moon%20River&amp;dates=20261217T200000Z/20261217T210000Z&amp;details=Hydro%20One%20virtual%20information%20session%20for%20the%20Bala%20and%20Moon%20River%20community.%0A%0AJoin%20on%20Microsoft%20Teams%3A%20https%3A//teams.microsoft.com/meet/2555599591730682%3Fp%3DmRsBMdf5bctEFAS3gD%0AMeeting%20ID%3A%20255%20559%20959%20173%20068%202%0APasscode%3A%20U6Gm95jx%0A%0ASend%20questions%20to%20pres%40mrpoa.org%20by%20Wednesday%2C%20December%2016.%0AMore%3A%20https%3A//mrpoa.org/powerline/%23session&amp;location=Microsoft%20Teams&amp;ctz=America/Toronto" target="_blank" rel="noopener">Google Calendar</a>
+      </div>
+      <div class="session-note"><strong>Join a few minutes early.</strong> The Teams meeting holds 300 people, and an earlier Hydro One online session filled up. If you can, watch together with others in your household on one connection.</div>
+      <div class="session-q">
+        <p><strong>Have a question for Hydro One?</strong> Email it to <a href="mailto:pres@mrpoa.org">pres@mrpoa.org</a> by <strong>Wednesday, December&nbsp;16</strong>. Questions sent in advance are answered first.</p>
+        <div class="btn-row" style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <a class="btn btn-dark btn-sm" href="mailto:pres@mrpoa.org?subject=Question%20for%20Hydro%20One%20-%20Dec%2017%20Bala%20session&amp;body=My%20question%20for%20Hydro%20One%20about%20the%20Sudbury-Barrie%20Transmission%20Line%3A%0A%0A%5BYour%20question%5D%0A%0AName%20%28optional%29%3A%0AWhere%20you%20are%20on%20the%20Moon%20River%20%28optional%29%3A%0A">&#9993; Email your question</a>
+          <a class="btn btn-light btn-sm" href="https://www.facebook.com/MRPOABALA/posts/pfbid0HVocGtaZwTJsfWbtghtjpjXREjLpe9QYuc7yVvz5rz5JoY6Z7o9NEfZw5pm7RTZZl" target="_blank" rel="noopener">Share on Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="petition-band" id="petition">
   <div class="inner">
     <div>
@@ -364,9 +444,9 @@ a[href^="tel:"] { white-space: nowrap; }
       <div class="btn-row"><a class="btn btn-petition btn-sm" href="https://www.change.org/p/stop-destruction-of-the-moon-chutes-by-hydroone-route-2c-d-no-donations-required" target="_blank" rel="noopener">&#9997; Sign the petition</a></div>
     </div>
     <div class="action">
-      <h3>Go to an open house</h3>
-      <p>Hydro One is holding open houses on the route alternatives now. <strong>There's no Muskoka Lakes session this round</strong>. The closest are in Seguin and Port Severn, and there's a virtual session on December&nbsp;8.</p>
-      <div class="btn-row"><a class="btn btn-dark btn-sm" href="#openhouses">See dates &amp; locations</a></div>
+      <h3>Join the Bala session on December&nbsp;17</h3>
+      <p>Hydro One has agreed to a <strong>virtual information session just for Bala and the Moon River community</strong>: Thursday, December&nbsp;17, 3 to 4&nbsp;PM, on Microsoft Teams. No registration needed. Send your questions to <a href="mailto:pres@mrpoa.org">pres@mrpoa.org</a> by December&nbsp;16.</p>
+      <div class="btn-row"><a class="btn btn-dark btn-sm" href="#session">Join details</a><a class="btn btn-light btn-sm" href="#openhouses">All Hydro One sessions</a></div>
     </div>
     <div class="action">
       <h3>Pin your concerns on Hydro One's map</h3>
@@ -430,7 +510,7 @@ a[href^="tel:"] { white-space: nowrap; }
   <div class="inner section">
     <div class="section-label">Hydro One open houses</div>
     <h2 class="section-title">Upcoming sessions on the route alternatives</h2>
-    <p class="section-subtitle">Drop in any time during the posted hours. Past sessions disappear from this list automatically. Confirm details on <a href="https://www.hydroone.com/about/corporate-information/major-projects/sudbury-barrie-transmission-line" target="_blank" rel="noopener">Hydro One's project page</a>, where you can also register for the virtual session.</p>
+    <p class="section-subtitle">In-person open houses are drop-in during the posted hours. Past sessions disappear from this list automatically. Confirm details on <a href="https://www.hydroone.com/about/corporate-information/major-projects/sudbury-barrie-transmission-line" target="_blank" rel="noopener">Hydro One's project page</a>.</p>
     <table class="events" aria-label="Upcoming Hydro One open houses">
       <thead><tr><th>Date</th><th>Location</th><th>Time</th></tr></thead>
       <tbody id="eventsBody"></tbody>
@@ -447,7 +527,7 @@ a[href^="tel:"] { white-space: nowrap; }
     <p class="section-subtitle">Hydro One's anticipated schedule, which is subject to change.</p>
     <ul class="timeline">
       <li><div class="when">Spring–summer 2026</div><div class="what">Project announced. First and second rounds of open houses (including Bala on Aug&nbsp;1). Study area narrowed.</div></li>
-      <li class="now"><div class="when">Nov 2026 &middot; we are here</div><div class="what">Route alternatives released Nov&nbsp;9. Open houses on the alternatives. <strong>Best time to comment.</strong></div></li>
+      <li class="now"><div class="when">Nov–Dec 2026 &middot; we are here</div><div class="what">Route alternatives released Nov&nbsp;9. Open houses on the alternatives, plus a virtual session for the Bala and Moon River community on Dec&nbsp;17. <strong>Best time to comment.</strong></div></li>
       <li><div class="when">2027</div><div class="what">Hydro One announces its preferred route and publishes a draft Environmental Study Report for public comment.</div></li>
       <li><div class="when">2028–2029</div><div class="what">Final Environmental Study Report. Ontario Energy Board "leave to construct" review. Detailed design.</div></li>
       <li><div class="when">2029</div><div class="what">Construction begins.</div></li>
@@ -499,6 +579,7 @@ a[href^="tel:"] { white-space: nowrap; }
   <div class="section-label">Updates</div>
   <h2 class="section-title">Latest news</h2>
   <ul class="updates">
+    <li><strong>December 14, 2026:</strong> Hydro One agrees to a virtual information session just for the Bala and Moon River community: Thursday, December 17, 3 to 4&nbsp;PM, on Microsoft Teams. Send questions to <a href="mailto:pres@mrpoa.org">pres@mrpoa.org</a> by December 16. <a href="#session">Join details</a>.</li>
     <li><strong>November 29, 2026:</strong> MRPOA launches this page, announces its opposition to Routes 2C and 2D, and encourages members to sign the petition.</li>
     <li><strong>November 24, 2026:</strong> A Change.org petition to protect the Moon Chutes from Routes 2C/2D is launched. <a href="https://www.change.org/p/stop-destruction-of-the-moon-chutes-by-hydroone-route-2c-d-no-donations-required" target="_blank" rel="noopener">Sign it here</a>.</li>
     <li><strong>November 9, 2026:</strong> Hydro One releases route alternatives and announces open houses.</li>
@@ -528,7 +609,8 @@ const OPEN_HOUSES = [
   { start: '2026-12-05T11:00:00-05:00', end: '2026-12-05T15:00:00-05:00', place: 'French River (Noëlville)', venue: 'Noëlville Community Centre' },
   { start: '2026-12-07T15:30:00-05:00', end: '2026-12-07T19:30:00-05:00', place: 'Sudbury', venue: 'Centennial Arena' },
   { start: '2026-12-08T18:00:00-05:00', end: '2026-12-08T19:00:00-05:00', place: 'Virtual (Microsoft Teams)', venue: 'Register on Hydro One’s project page', closest: true, virtual: true },
-  { start: '2026-12-10T16:00:00-05:00', end: '2026-12-10T19:00:00-05:00', place: 'Springwater (Minesing)', venue: 'Minesing Community Centre, 2347 Ronald Road' }
+  { start: '2026-12-10T16:00:00-05:00', end: '2026-12-10T19:00:00-05:00', place: 'Springwater (Minesing)', venue: 'Minesing Community Centre, 2347 Ronald Road' },
+  { start: '2026-12-17T15:00:00-05:00', end: '2026-12-17T16:00:00-05:00', place: 'Bala & Moon River community session (Microsoft Teams)', venue: 'No registration needed', link: '#session', linkText: 'Join details', closest: true, virtual: true, featured: true }
 ];
 
 // ===== NAV =====
@@ -547,6 +629,9 @@ const TZ = 'America/Toronto';
 const fmtDate = d => d.toLocaleDateString('en-CA', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric' });
 const fmtTime = d => d.toLocaleTimeString('en-CA', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(/\./g, '');
 
+// ===== TIME-LIMITED BLOCKS (data-hide-after) =====
+document.querySelectorAll('[data-hide-after]').forEach(n => { if (new Date() > new Date(n.dataset.hideAfter)) n.hidden = true; });
+
 // ===== OPEN HOUSES + NEXT BAR =====
 (function () {
   const now = new Date();
@@ -561,6 +646,7 @@ const fmtTime = d => d.toLocaleTimeString('en-CA', { timeZone: TZ, hour: 'numeri
     if (e.closest) place.appendChild(el('span', { class: 'tag', text: e.virtual ? 'From home' : 'Closest to us' }));
     place.appendChild(el('br'));
     place.appendChild(el('span', { text: e.venue, style: 'color:var(--text-muted);font-size:0.9rem' }));
+    if (e.link) { place.appendChild(document.createTextNode(' · ')); place.appendChild(el('a', { href: e.link, text: e.linkText || 'Details', style: 'font-size:0.9rem;font-weight:600' })); }
     const tr = el('tr', e.closest ? { class: 'closest' } : null, [
       el('td', { text: fmtDate(e.s) }),
       place,
@@ -568,7 +654,7 @@ const fmtTime = d => d.toLocaleTimeString('en-CA', { timeZone: TZ, hour: 'numeri
     ]);
     body.appendChild(tr);
   });
-  const nextClose = upcoming.find(e => e.closest);
+  const nextClose = upcoming.find(e => e.closest && !e.featured);
   const bar = document.getElementById('nextBar');
   if (nextClose) {
     bar.hidden = false;
