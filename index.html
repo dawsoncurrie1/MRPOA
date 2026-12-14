@@ -167,6 +167,16 @@ body {
   padding: 0.25rem 0.7rem; border-radius: 100px; white-space: nowrap;
 }
 .powerline-banner-cta { color: var(--river-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.powerline-banner-session {
+  flex-basis: 100%; display: block; max-width: 980px; margin: 0 auto;
+  background: var(--river-deep); color: var(--white); text-decoration: none;
+  border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.98rem; line-height: 1.45;
+  transition: background 0.2s;
+}
+.powerline-banner-session:hover { background: #1B4965; color: var(--white); }
+.powerline-banner-session strong { color: var(--muskoka-gold); }
+.powerline-banner-session span { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; white-space: nowrap; }
+.powerline-banner-session[hidden] { display: none; }
 .nav-links a.nav-alert { color: var(--muskoka-gold); }
 
 /* ===== PHOTO STRIP ===== */
@@ -864,7 +874,9 @@ body {
     <a class="powerline-banner-btn" href="https://www.change.org/p/stop-destruction-of-the-moon-chutes-by-hydroone-route-2c-d-no-donations-required" target="_blank" rel="noopener">&#9997; Sign the petition</a>
     <a class="powerline-banner-cta" href="/powerline/">Learn more &amp; take action &rarr;</a>
   </span>
+  <a class="powerline-banner-session" href="/powerline/#session" data-hide-after="2026-12-17T18:00:00-05:00">&#128197; <strong>Thu, Dec&nbsp;17, 3&ndash;4&nbsp;PM:</strong> Hydro One virtual info session just for Bala &amp; the Moon River, on Microsoft Teams. <span>Join details &amp; send your questions &rarr;</span></a>
 </div>
+<script>document.querySelectorAll('.powerline-banner [data-hide-after]').forEach(function (n) { if (new Date() > new Date(n.getAttribute('data-hide-after'))) n.hidden = true; });</script>
 
 <!-- ===== PHOTO STRIP — Real MRPOA Event Photos ===== -->
 <div class="photo-strip" style="overflow:hidden;">

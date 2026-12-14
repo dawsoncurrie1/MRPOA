@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MRPOA//Powerline//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hydro-one-bala-session-20261217@mrpoa.org
+DTSTAMP:20261214T220000Z
+DTSTART:20261217T200000Z
+DTEND:20261217T210000Z
+SUMMARY:Hydro One info session for Bala & the Moon River
+LOCATION:Microsoft Teams
+URL:https://teams.microsoft.com/meet/2555599591730682?p=mRsBMdf5bctEFAS3gD
+DESCRIPTION:Hydro One virtual information session just for the Bala and Moo
+ n River community.\n\nJoin on Microsoft Teams: https://teams.microsoft.com
+ /meet/2555599591730682?p=mRsBMdf5bctEFAS3gD\nMeeting ID: 255 559 959 173 0
+ 68 2\nPasscode: U6Gm95jx\n\nSend your questions to pres@mrpoa.org by Wedne
+ sday\, December 16.\nDetails: https://mrpoa.org/powerline/#session
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hydro One session starts in 15 minutes
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
